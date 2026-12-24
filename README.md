@@ -10,7 +10,7 @@ The number of clusters per unit redshift is an integral over cluster mass:
 \frac{dN}{dz} = \Omega \int \frac{c\,D(z)^2}{H(z)} \, \frac{dn}{dM}(M, z) \, S(M, z) \, dM
 ```
 
-- **Volume**: D(z) is the comoving distance and H(z) the Hubble rate, both from [colossus](https://bdiemer.bitbucket.io/colossus/).
+- **Volume**: D(z) is the comoving distance and H(z) the Hubble rate, both from [colossus](https://bdiemer.bitbucket.io/colossus/). Lengths are in Mpc/h, as in the mass function, so c/H(z) = c/(100 E(z)).
 - **Halo mass function**: dn/dM follows the `watson13` model in colossus, for masses defined by M500c.
 - **Selection function**: S(M, z) is the probability of detecting a cluster. It is one half at 10^14.8 M☉/h, with a scatter that grows from 0.25 at z = 0 to 0.40 at z = 2.
 - **Solid angle**: Ω covers the full sky.
@@ -31,15 +31,15 @@ The fit recovers the input cosmology. A test run with 10 walkers and 2000 steps,
 
 | Parameter | True value | Median and 68% range |
 | --- | --- | --- |
-| H0 [km/s/Mpc] | 70 | 69.8 (+0.7, −0.8) |
-| Ωm | 0.3 | 0.2999 ± 0.0009 |
-| σ8 | 0.8 | 0.7998 ± 0.0017 |
+| H0 [km/s/Mpc] | 70 | 69.9 (+0.7, −0.9) |
+| Ωm | 0.3 | 0.3000 ± 0.0010 |
+| σ8 | 0.8 | 0.7999 (+0.0016, −0.0019) |
 
 The width of H0 is close to that of its prior, so the counts say little about it.
 
 These ranges show that the method works, not how well a real survey would do. Two separate effects change their width:
 
-- **Too narrow**: the simulated counts are sums of dN/dz at 100 redshifts, about 40,000 in total, while the integral over redshift gives about 1,050 clusters. The fit treats the larger number as real counts.
+- **Too narrow**: the simulated counts are sums of dN/dz at 100 redshifts, about 28,000 in total, while the integral over redshift gives about 735 clusters. The fit treats the larger number as real counts.
 - **Too wide**: the factor of 0.5 in the likelihood widens the ranges by up to 1.4 times.
 
 The first effect is larger, so overall the ranges are too narrow. With a standard Poisson likelihood for the integrated counts, they would be about 4 times wider for Ωm and 3 times wider for σ8.

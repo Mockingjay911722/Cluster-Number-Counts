@@ -19,9 +19,12 @@ REDSHIFTS = 10 ** np.linspace(np.log10(0.001), np.log10(2), 1000)
 
 
 def comoving_volume_element(cosmo, redshifts):
-    """c D(z)^2 / H(z), with the comoving distance D as returned by colossus."""
+    """c D(z)^2 / H(z) in (Mpc/h)^3 per steradian, the volume unit of the mass function.
+
+    colossus returns D in Mpc/h, so H(z) has to be in km/s per Mpc/h, which is 100 E(z).
+    """
     distance = cosmo.comovingDistance(z_min=0.0, z_max=redshifts, transverse=False)
-    hubble_rate = cosmo.H0 * cosmo.Ez(redshifts)
+    hubble_rate = 100 * cosmo.Ez(redshifts)
     return SPEED_OF_LIGHT * distance**2 / hubble_rate
 
 

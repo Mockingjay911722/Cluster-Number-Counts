@@ -2,3 +2,5 @@ colossus
 numpy
 scipy>=1.6
 matplotlib>=3.6
+emcee
+getdist

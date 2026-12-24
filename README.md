@@ -76,4 +76,4 @@ The MCMC fit started from a tutorial script provided during the summer research 
 
 ## License
 
-[MIT](LICENSE)
+© 2024-2026 Siquan Chen. All rights reserved. You can read the code here, but please ask before you use, change or share it. The [license](LICENSE) lists the exceptions, including earlier versions published under MIT.

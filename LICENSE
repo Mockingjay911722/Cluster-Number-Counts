@@ -1,21 +1,28 @@
-MIT License
+Copyright (c) 2024-2026 Siquan Chen (GitHub: Mockingjay911722)
+All rights reserved.
 
-Copyright (c) 2024 Mockingjay911722
+This repository is public so that people can read it. It is not open source.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+You may view the contents on GitHub, and fork the repository on GitHub to the
+extent that the GitHub Terms of Service allow. Any other use needs written
+permission from the copyright holder first. This includes copying, running,
+modifying, publishing or distributing any part of this repository, and using
+it in other work, whether commercial or not.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Nothing here limits rights that the law gives you, such as quoting a short
+passage with a citation.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+To ask for permission, contact Siquan Chen: https://github.com/Mockingjay911722
+
+Exceptions
+
+- Versions published before this notice was added were under the MIT License.
+  Copies of those versions can still be used under its terms.
+- The MCMC fit in src/mcmc_fit.py started from a tutorial script provided
+  during a summer research project. This notice makes no claim to the parts
+  that come from that tutorial. Their rights stay with their author.
+- The Python packages listed in requirements.txt are not part of this
+  repository and have their own licenses.
+
+The contents are provided "as is", without warranty of any kind. The copyright
+holder is not liable for any damage that results from their use.

@@ -37,7 +37,12 @@ The fit recovers the input cosmology. A test run with 10 walkers and 2000 steps,
 
 The width of H0 is close to that of its prior, so the counts say little about it.
 
-These ranges show that the method works, not how well a real survey would do. The simulated counts are sums of dN/dz at 100 redshifts, about 40,000 in total, while the integral over redshift gives about 1,050 clusters. With a Poisson likelihood for the integrated counts, the ranges would be about 4 times wider for Ωm and 3 times wider for σ8.
+These ranges show that the method works, not how well a real survey would do. Two separate effects change their width:
+
+- **Too narrow**: the simulated counts are sums of dN/dz at 100 redshifts, about 40,000 in total, while the integral over redshift gives about 1,050 clusters. The fit treats the larger number as real counts.
+- **Too wide**: the factor of 0.5 in the likelihood widens the ranges by up to 1.4 times.
+
+The first effect is larger, so overall the ranges are too narrow. With a standard Poisson likelihood for the integrated counts, they would be about 4 times wider for Ωm and 3 times wider for σ8.
 
 ![Posterior distributions of H0, Ωm and σ8](figures/mcmc_fit.png)
 

@@ -1,7 +1,7 @@
 """Recover H0, Om0 and sigma8 from simulated cluster counts with an MCMC.
 
 The inverse problem of cluster_number_counts.py: counts are simulated for a known
-cosmology, a little noise is added, and emcee samples the three parameters.
+cosmology with Poisson noise, and emcee samples the three parameters.
 """
 import argparse
 
@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from colossus.cosmology import cosmology
 from getdist import MCSamples, plots
+from scipy import integrate
 
 from cluster_number_counts import COSMOLOGY, counts_per_redshift
 
@@ -17,27 +18,24 @@ PARAMETERS = ("H0", "Om0", "sigma8")
 LABELS = ("H_0", r"\Omega_m", r"\sigma_8")
 TRUTH = np.array([COSMOLOGY[name] for name in PARAMETERS])
 
-LOWER = np.array([68, 0.29, 0.7])    # flat prior on all three parameters
-UPPER = np.array([71, 0.31, 0.9])
+LOWER = np.array([68, 0.25, 0.7])    # flat prior on all three parameters
+UPPER = np.array([71, 0.35, 0.9])
 H0_PRIOR = (70.0, 1.0)               # mean and width of the Gaussian prior on H0
 
 MASSES = 10 ** np.linspace(14, 16, 70)                                # [Msun/h]
-REDSHIFTS = 10 ** np.linspace(np.log10(0.001), np.log10(2), 100)
 BINS = 15
-NOISE = 0.2                          # half width of the uniform noise on each count
-
-# The original script multiplies the Poisson log-likelihood by 0.5. This is kept,
-# but it makes the error bars wider than those of a Poisson likelihood.
-LIKELIHOOD_WEIGHT = 0.5
+STEPS_PER_BIN = 8                    # redshift steps for the integral over each bin
+REDSHIFTS = np.linspace(0.001, 2, BINS * STEPS_PER_BIN + 1)
 
 
 def predicted_counts(parameters):
-    """Binned dN/dz for the given H0, Om0 and sigma8."""
+    """Expected number of clusters in each redshift bin for the given H0, Om0 and sigma8."""
     values = {**COSMOLOGY, **dict(zip(PARAMETERS, map(float, parameters)))}
     # persistence="" stops colossus from writing a cache file for every sample
     cosmo = cosmology.setCosmology("cluster_fit", {**values, "persistence": ""})
-    return np.histogram(REDSHIFTS, bins=BINS,
-                        weights=counts_per_redshift(cosmo, MASSES, REDSHIFTS))[0]
+    density = counts_per_redshift(cosmo, MASSES, REDSHIFTS)
+    points = np.arange(BINS)[:, None] * STEPS_PER_BIN + np.arange(STEPS_PER_BIN + 1)
+    return integrate.simpson(density[points], x=REDSHIFTS[points], axis=1)
 
 
 def log_probability(parameters, data):
@@ -47,7 +45,7 @@ def log_probability(parameters, data):
     log_prior = -0.5 * ((parameters[0] - mean) / width) ** 2
     prediction = predicted_counts(parameters)
     log_likelihood = np.sum(data * np.log(prediction) - prediction)
-    return log_prior + LIKELIHOOD_WEIGHT * log_likelihood
+    return log_prior + log_likelihood
 
 
 def run(data, walkers, steps, rng):
@@ -78,7 +76,7 @@ def main():
     args = parser.parse_args()
 
     rng = np.random.default_rng(args.seed)
-    data = predicted_counts(TRUTH) + NOISE * rng.uniform(-1, 1, size=BINS)
+    data = rng.poisson(predicted_counts(TRUTH))
     sampler = run(data, args.walkers, args.steps, rng)
     chain = sampler.get_chain(discard=int(args.steps * args.burn_in), thin=args.thin, flat=True)
 

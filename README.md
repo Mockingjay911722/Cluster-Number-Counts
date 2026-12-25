@@ -19,7 +19,7 @@ The cosmology is H0 = 70 km/s/Mpc, Ωm = 0.3, Ωb = 0.05, σ8 = 0.8 and ns = 0.9
 
 ### Recovering the cosmology
 
-The inverse problem starts from the counts and asks which cosmology produced them. `mcmc_fit.py` simulates counts in 15 redshift bins for the cosmology above, adds a little noise, and samples H0, Ωm and σ8 with [emcee](https://emcee.readthedocs.io). The likelihood is Poisson, multiplied by 0.5 as in the original script, which makes the error bars wider than those of a Poisson likelihood. H0 has a Gaussian prior of 70 ± 1 km/s/Mpc, and all three parameters are limited to narrow ranges: 68 to 71, 0.29 to 0.31 and 0.7 to 0.9.
+The inverse problem starts from the counts and asks which cosmology produced them. `mcmc_fit.py` integrates dN/dz over 15 redshift bins for the cosmology above, draws a Poisson count in each bin, and samples H0, Ωm and σ8 with [emcee](https://emcee.readthedocs.io). The likelihood is Poisson. H0 has a Gaussian prior of 70 ± 1 km/s/Mpc, and the three parameters are limited to 68 to 71, 0.25 to 0.35 and 0.7 to 0.9.
 
 ## Results
 
@@ -31,18 +31,13 @@ The fit recovers the input cosmology. A test run with 10 walkers and 2000 steps,
 
 | Parameter | True value | Median and 68% range |
 | --- | --- | --- |
-| H0 [km/s/Mpc] | 70 | 69.9 (+0.7, −0.9) |
-| Ωm | 0.3 | 0.3000 ± 0.0010 |
-| σ8 | 0.8 | 0.7999 (+0.0016, −0.0019) |
+| H0 [km/s/Mpc] | 70 | 70.0 (+0.7, −0.9) |
+| Ωm | 0.3 | 0.306 ± 0.005 |
+| σ8 | 0.8 | 0.793 ± 0.006 |
 
-The width of H0 is close to that of its prior, so the counts say little about it.
+The simulated survey has 735 clusters. Its counts are one random draw, so the medians of Ωm and σ8 are not exactly at the true values; both are off by about 1.2 times the quoted uncertainty. A Fisher matrix estimate for the same bins gives the same widths, 0.0045 for Ωm and 0.0062 for σ8.
 
-These ranges show that the method works, not how well a real survey would do. Two separate effects change their width:
-
-- **Too narrow**: the simulated counts are sums of dN/dz at 100 redshifts, about 28,000 in total, while the integral over redshift gives about 735 clusters. The fit treats the larger number as real counts.
-- **Too wide**: the factor of 0.5 in the likelihood widens the ranges by up to 1.4 times.
-
-The first effect is larger, so overall the ranges are too narrow. With a standard Poisson likelihood for the integrated counts, they would be about 4 times wider for Ωm and 3 times wider for σ8.
+The width of H0 is close to that of its prior, so the counts say little about it. The ranges include only the Poisson noise of the counts. A real survey would also have uncertainties in the cluster masses and in the selection.
 
 ![Posterior distributions of H0, Ωm and σ8](figures/mcmc_fit.png)
 
@@ -60,7 +55,7 @@ The script opens a window with the figure. Add `--output figure.png` to save it 
 python src/mcmc_fit.py --seed 1
 ```
 
-The fit takes 10 walkers and 5000 steps, which can take about two hours. Use `--steps` for a shorter run. It prints the median and the 68% range of each parameter and shows the posterior distributions.
+The fit takes 10 walkers and 5000 steps, which can take about an hour. Use `--steps` for a shorter run. It prints the median and the 68% range of each parameter and shows the posterior distributions.
 
 ## File structure
 
